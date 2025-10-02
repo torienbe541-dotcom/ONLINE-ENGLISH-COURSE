@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Anglaise</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --light-bg: #ecf0f1;
+    --dark-text: #2c3e50;
+    --light-text: #7f8c8d;
+    --white: #ffffff;
+    --shadow: 0 8px 30px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+    color: var(--dark-text);
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Pages de formulaire centrées */
+#inscription-page.active,
+#login-page.active,
+#payment-page.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Containers améliorés */
+.form-container, .payment-container {
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    font-weight: 300;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--secondary-color);
+    border-radius: 2px;
+}
+
+h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* Formulaires améliorés */
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: var(--transition);
+    background: var(--white);
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    transform: translateY(-2px);
+}
+
+input:valid {
+    border-color: #d5e8d4;
+}
+
+/* Boutons améliorés */
+.btn-primary {
+    padding: 16px 30px;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+}
+
+.btn-download {
+    background: linear-gradient(135deg, var(--success-color) 0%, #219a52 100%);
+    color: var(--white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+/* ==========================================================================
+   STYLES POUR LA PAGE D'ACCUEIL AVEC SECTIONS HORIZONTALES
+   ========================================================================== */
+
+/* Navigation principale */
+.navbar {
+    background: var(--white);
+    padding: 0 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 70px;
+}
+
+.nav-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#user-name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-logout:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* BARRE DE SECTIONS HORIZONTALE - STYLE CORRIGÉ */
+.horizontal-sections {
+    background: var(--white);
+    border-bottom: 1px solid #e1e8ed;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 70px;
+    z-index: 999;
+}
+
+.sections-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.section-tab {
+    flex: 1;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--light-text);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-bottom: 3px solid transparent;
+    text-align: center;
+    min-width: 120px;
+    background: var(--white);
+    cursor: pointer;
+}
+
+.section-tab:hover {
+    color: var(--secondary-color);
+    background: rgba(52, 152, 219, 0.05);
+}
+
+.section-tab.active {
+    color: var(--secondary-color);
+    border-bottom-color: var(--secondary-color);
+    background: rgba(52, 152, 219, 0.08);
+    font-weight: 600;
+}
+
+.section-tab i {
+    font-size: 1.4rem;
+}
+
+.section-tab .tab-text {
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.section-tab .notification-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Contenu principal */
+.home-content {
+    padding: 40px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: calc(100vh - 140px);
+}
+
+/* Sections de contenu */
+.content-section {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Styles pour chaque section de contenu */
+
+/* Section PDF */
+.pdf-list, .video-list {
+    display: grid;
+    gap: 25px;
+    margin-top: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.pdf-item, .video-item {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.pdf-item:hover, .video-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.pdf-item h3, .video-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.access-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.access-form input {
+    flex: 1;
+    margin: 0;
+}
+
+/* SECTION CHAT CORRIGÉE - Problème d'écriture résolu */
+.chat-container {
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 15px 20px;
+    border-radius: 12px;
+    max-width: 70%;
+    position: relative;
+    animation: slideIn 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.own-message {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+    color: var(--white);
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.other-message {
+    background: var(--white);
+    color: var(--dark-text);
+    border: 1px solid #e1e8ed;
+    border-bottom-left-radius: 4px;
+}
+
+.message strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.message small {
+    opacity: 0.7;
+    font-size: 0.8rem;
+}
+
+/* CHAT INPUT CORRIGÉ - Problème d'écriture résolu */
+.chat-input {
+    padding: 20px;
+    background: var(--white);
+    border-top: 1px solid #e1e8ed;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.chat-input input {
+    flex: 1;
+    margin: 0;
+    padding: 12px 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 16px;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.chat-input input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.chat-input button {
+    margin: 0;
+    white-space: nowrap;
+    padding: 12px 20px;
+}
+
+/* Section Notifications */
+.notifications-list {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 0;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.notification {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e1e8ed;
+    transition: var(--transition);
+}
+
+.notification:last-child {
+    border-bottom: none;
+}
+
+.notification:hover {
+    background: #f8f9fa;
+}
+
+.notification p {
+    margin-bottom: 5px;
+    color: var(--dark-text);
+}
+
+.notification small {
+    color: var(--light-text);
+    font-size: 0.85rem;
+}
+
+/* Section Formation */
+.video-placeholder {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+    height: 200px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.video-placeholder:hover {
+    transform: scale(1.02);
+}
+
+.video-item .video-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.whatsapp-link {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    transition: var(--transition);
+    position: relative;
+}
+
+.whatsapp-link:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-link::after {
+    content: 'Service Client';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.whatsapp-link:hover::after {
+    opacity: 1;
+    top: -50px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--white);
+    margin: 10% auto;
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: var(--shadow);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--light-text);
+    transition: var(--transition);
+}
+
+.close:hover {
+    color: var(--accent-color);
+    transform: rotate(90deg);
+}
+
+/* Payment info */
+.payment-info {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.option {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: var(--white);
+    border-radius: 8px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f8f9fa;
+    transform: translateX(5px);
+}
+
+.option input {
+    width: auto;
+    margin-right: 15px;
+}
+
+.option label {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--dark-text);
+}
+
+/* Liens */
+.link-text {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--light-text);
+}
+
+.link-text a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+}
+
+.link-text a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.link-text a:hover::after {
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-container, .payment-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .navbar {
+        padding: 0 15px;
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+
+    .user-info {
+        margin-top: 10px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .horizontal-sections {
+        top: auto;
+    }
+
+    .sections-container {
+        flex-wrap: wrap;
+    }
+
+    .section-tab {
+        flex: 1 1 50%;
+        min-width: 50%;
+        padding: 15px 10px;
+    }
+
+    .home-content {
+        padding: 20px 15px;
+    }
+
+    .pdf-list, .video-list {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-container {
+        height: 500px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .access-form {
+        flex-direction: column;
+    }
+
+    .whatsapp-link {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .chat-input {
+        padding: 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .chat-input input {
+        width: 100%;
+    }
+
+    .chat-input button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-tab {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+    
+    .section-tab .tab-text {
+        font-size: 0.8rem;
+    }
+    
+    .section-tab i {
+        font-size: 1.2rem;
+    }
+
+    .chat-messages {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 90%;
+        padding: 12px 15px;
+    }
+}
+
+/* États de chargement */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Animations supplémentaires */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Toast notifications */
+.notification-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 400px;
+    animation: slideInRight 0.3s ease;
+}
+
+.notification-toast .notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.notification-toast .notification-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-error {
+    background: var(--accent-color) !important;
+}
+
+.notification-info {
+    background: var(--secondary-color) !important;
+}
+
+/* Description des sections */
+.section-description {
+    text-align: center;
+    color: var(--light-text);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Effet de focus pour l'accessibilité */
+.section-tab:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: -2px;
+}
+
+/* Styles spécifiques pour le placeholder quand il n'y a pas de messages */
+.chat-messages:empty::before {
+    content: "Aucun message. Commencez la conversation!";
+    text-align: center;
+    color: var(--light-text);
+    padding: 40px;
+    font-style: italic;
+}
+</style>
+<body>
+    <div id="app">
+        <!-- Page d'inscription -->
+        <div id="inscription-page" class="page active">
+            <div class="form-container">
+                <h2>Inscription</h2>
+                <form id="inscription-form">
+                    <div class="form-group">
+                        <input type="text" id="nom" placeholder="Nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="prenom" placeholder="Prénom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="E-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="date-naissance" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="lieu-naissance" placeholder="Lieu de naissance" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Mot de passe" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="confirm-password" placeholder="Répéter le mot de passe" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="sexe" required>
+                            <option value="">Sexe</option>
+                            <option value="femme">Femme</option>
+                            <option value="homme">Homme</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="age" placeholder="Âge" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="niveau-anglais" required>
+                            <option value="">Niveau en anglais</option>
+                            <option value="debutant">Débutant</option>
+                            <option value="intermediaire">Intermédiaire</option>
+                            <option value="avance">Avancé</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="telephone" placeholder="Numéro de téléphone" required>
+                    </div>
+                    <button type="submit" class="btn-primary">S'inscrire</button>
+                </form>
+                <p class="link-text">Déjà inscrit? <a href="#" id="go-login">Se connecter</a></p>
+            </div>
+        </div>
+
+        <!-- Page de connexion -->
+        <div id="login-page" class="page">
+            <div class="form-container">
+                <h2>Connexion</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="text" id="login-identifiant" placeholder="E-mail ou téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Mot de passe" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Se connecter</button>
+                </form>
+                <p class="link-text"><a href="#" id="forgot-password">Mot de passe oublié?</a></p>
+                <p class="link-text">Pas de compte? <a href="#" id="go-inscription">S'inscrire</a></p>
+            </div>
+        </div>
+
+        <!-- Page de paiement -->
+        <div id="payment-page" class="page">
+            <div class="payment-container">
+                <h2>Paiement</h2>
+                <div class="payment-info">
+                    <h3>Options de formation:</h3>
+                    <div class="option">
+                        <input type="radio" id="option1" name="formation" value="10000" checked>
+                        <label for="option1">Formation seule - 10,000 Ar/mois</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="option2" name="formation" value="20000">
+                        <label for="option2">Formation + Livres PDF - 20,000 Ar</label>
+                    </div>
+                </div>
+                <form id="payment-form">
+                    <div class="form-group">
+                        <input type="number" id="montant" placeholder="Montant" readonly>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="numero-compte" value="0325895133" readonly>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="nom-compte" value="Torien" readonly>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="numero-utilisateur" placeholder="Votre numéro de compte" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="nom-utilisateur" placeholder="Votre nom complet" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Soumettre le paiement</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Page d'accueil avec navigation horizontale -->
+        <div id="home-page" class="page">
+            <!-- Navigation principale -->
+            <nav class="navbar">
+                <div class="nav-brand">Formation Anglaise</div>
+                <div class="user-info">
+                    <span id="user-name">Utilisateur</span>
+                    <button id="logout-btn" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </nav>
+
+            <!-- BARRE DES SECTIONS HORIZONTALE - CORRIGÉE -->
+            <div class="horizontal-sections">
+                <div class="sections-container">
+                    <a href="#" class="section-tab active" data-section="formation">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="tab-text">Formation</span>
+                    </a>
+                    <a href="#" class="section-tab" data-section="pdf">
+                        <i class="fas fa-file-pdf"></i>
+                        <span class="tab-text">PDF</span>
+                    </a>
+                    <a href="#" class="section-tab" data-section="chat">
+                        <i class="fas fa-comments"></i>
+                        <span class="tab-text">Chat</span>
+                    </a>
+                    <a href="#" class="section-tab" data-section="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="tab-text">Notifications</span>
+                        <span class="notification-badge">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contenu des sections -->
+            <div class="home-content">
+                <!-- Section Formation -->
+                <div id="formation-section" class="content-section active">
+                    <h2>Formation en Ligne</h2>
+                    <p class="section-description">Accédez à toutes vos leçons d'anglais en ligne</p>
+                    <div class="video-list">
+                        <div class="video-item">
+                            <h3>Leçon 1: Les bases de l'anglais</h3>
+                            <p>Introduction aux bases fondamentales de la langue anglaise</p>
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle" style="font-size: 3rem;"></i>
+                            </div>
+                            <div class="video-actions">
+                               <button class="btn-primary">
+                                    <i class="fas fa-play"></i> Regarder
+                                </button>
+                                <button class="btn-download">
+                                    <i class="fas fa-download"></i> Télécharger
+                                </button>
+                            </div>
+                        </div>
+                        <div class="video-item">
+                            <h3>Leçon 2: La conjugaison</h3>
+                            <p>Maîtriser les temps et la conjugaison anglaise</p>
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle" style="font-size: 3rem;"></i>
+                            </div>
+                            <div class="video-actions">
+                                <button class="btn-primary">
+                                    <i class="fas fa-play"></i> Regarder
+                                </button>
+                                <button class="btn-download">
+                                    <i class="fas fa-download"></i> Télécharger
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section PDF -->
+                <div id="pdf-section" class="content-section">
+                    <h2>Livres PDF</h2>
+                    <p class="section-description">Téléchargez les livres PDF de formation</p>
+                    <div class="access-form">
+                        <input type="password" id="code-acces" placeholder="Code d'accès (1450Tr)">
+                        <button id="verifier-code" class="btn-primary">Vérifier</button>
+                    </div>
+                    <div id="pdf-list" class="pdf-list" style="display: none;">
+                        <div class="pdf-item">
+                            <h3>Grammaire Anglaise Complète</h3>
+                            <p>Toutes les règles de grammaire anglaise avec exemples</p>
+                            <button class="btn-download">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                        </div>
+                        <div class="pdf-item">
+                            <h3>Vocabulaire Essentiel</h3>
+                            <p>Liste des mots les plus utilisés en anglais</p>
+                            <button class="btn-download">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Chat -->
+                <div id="chat-section" class="content-section">
+                    <h2>Chat Direct</h2>
+                    <p class="section-description">Communiquez avec l'administrateur et les autres étudiants</p>
+                    <div class="chat-container">
+                        <div id="chat-messages" class="chat-messages"></div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Tapez votre message...">
+                            <button id="send-message" class="btn-primary">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Notifications -->
+                <div id="notifications-section" class="content-section">
+                    <h2>Notifications</h2>
+                    <p class="section-description">Restez informé des dernières nouveautés</p>
+                    <div id="notifications-list" class="notifications-list"></div>
+                </div>
+            </div>
+
+            <!-- Service Client WhatsApp -->
+            <div class="whatsapp-float">
+                <a href="https://wa.me/261325895133" target="_blank" class="whatsapp-link">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour récupération mot de passe -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Récupération de mot de passe</h3>
+            <form id="recovery-form">
+                <div class="form-group">
+                    <input type="email" id="recovery-email" placeholder="Votre e-mail" required>
+                </div>
+                <button type="submit" class="btn-primary">Envoyer le lien de récupération</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js">// Données de l'application
+let currentUser = null;
+let users = JSON.parse(localStorage.getItem('users')) || [];
+let payments = JSON.parse(localStorage.getItem('payments')) || [];
+let messages = JSON.parse(localStorage.getItem('messages')) || [];
+let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+let videos = JSON.parse(localStorage.getItem('videos')) || [
+    {
+        id: 1,
+        title: "Leçon 1: Les bases de l'anglais",
+        src: "#",
+        description: "Introduction aux bases fondamentales de la langue anglaise"
+    },
+    {
+        id: 2,
+        title: "Leçon 2: La conjugaison",
+        src: "#",
+        description: "Maîtriser les temps et la conjugaison anglaise"
+    },
+    {
+        id: 3,
+        title: "Leçon 3: Le vocabulaire quotidien",
+        src: "#",
+        description: "Apprendre les mots essentiels pour la conversation"
+    }
+];
+
+// Éléments DOM
+const pages = {
+    inscription: document.getElementById('inscription-page'),
+    login: document.getElementById('login-page'),
+    payment: document.getElementById('payment-page'),
+    home: document.getElementById('home-page')
+};
+
+const sections = {
+    pdf: document.getElementById('pdf-section'),
+    formation: document.getElementById('formation-section'),
+    chat: document.getElementById('chat-section'),
+    notifications: document.getElementById('notifications-section')
+};
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    initializeEventListeners();
+    checkUserSession();
+    loadInitialData();
+});
+
+function initializeEventListeners() {
+    // Navigation entre pages
+    document.getElementById('go-login').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('login');
+    });
+    
+    document.getElementById('go-inscription').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('inscription');
+    });
+
+    // Formulaires
+    document.getElementById('inscription-form').addEventListener('submit', handleInscription);
+    document.getElementById('login-form').addEventListener('submit', handleLogin);
+    document.getElementById('payment-form').addEventListener('submit', handlePayment);
+    
+    // Options de paiement
+    document.querySelectorAll('input[name="formation"]').forEach(radio => {
+        radio.addEventListener('change', updateMontant);
+    });
+
+    // Navigation horizontale des sections
+    document.querySelectorAll('.section-tab').forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            e.preventDefault();
+            const section = e.target.closest('.section-tab').dataset.section;
+            showSection(section);
+            updateActiveTab(e.target.closest('.section-tab'));
+        });
+    });
+
+    // PDF access
+    document.getElementById('verifier-code').addEventListener('click', verifierCodeAcces);
+    
+    // Chat
+    document.getElementById('send-message').addEventListener('click', sendMessage);
+    document.getElementById('message-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+    
+    // Mot de passe oublié
+    document.getElementById('forgot-password').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPasswordModal();
+    });
+
+    // Déconnexion
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+    // Modal
+    document.querySelector('.close').addEventListener('click', hidePasswordModal);
+    document.getElementById('recovery-form').addEventListener('submit', handlePasswordRecovery);
+
+    // Clic en dehors du modal pour fermer
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('password-modal');
+        if (e.target === modal) {
+            hidePasswordModal();
+        }
+    });
+}
+
+function loadInitialData() {
+    // Charger les notifications système initiales
+    if (notifications.length === 0) {
+        notifications.push({
+            message: "Bienvenue sur la plateforme de formation d'anglais!",
+            timestamp: new Date().toISOString(),
+            forAll: true,
+            type: 'system'
+        });
+        localStorage.setItem('notifications', JSON.stringify(notifications));
+    }
+}
+
+function showPage(pageName) {
+    Object.values(pages).forEach(page => {
+        page.classList.remove('active');
+        page.style.display = 'none';
+    });
+    pages[pageName].classList.add('active');
+    pages[pageName].style.display = 'flex';
+    
+    if (pageName === 'home' && currentUser) {
+        document.getElementById('user-name').textContent = `${currentUser.prenom} ${currentUser.nom}`;
+    }
+}
+
+function showSection(sectionName) {
+    Object.values(sections).forEach(section => {
+        section.classList.remove('active');
+        section.style.display = 'none';
+    });
+    sections[sectionName].classList.add('active');
+    sections[sectionName].style.display = 'block';
+    
+    // Charger les données spécifiques à la section
+    switch(sectionName) {
+        case 'chat':
+            loadChatMessages();
+            break;
+        case 'notifications':
+            loadNotifications();
+            break;
+        case 'formation':
+            loadVideos();
+            break;
+        case 'pdf':
+            resetPDFAccess();
+            break;
+    }
+}
+
+function updateActiveTab(activeTab) {
+    document.querySelectorAll('.section-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    activeTab.classList.add('active');
+}
+
+// Gestion inscription
+function handleInscription(e) {
+    e.preventDefault();
+    
+    const formData = {
+        id: Date.now(),
+        nom: document.getElementById('nom').value,
+        prenom: document.getElementById('prenom').value,
+        email: document.getElementById('email').value,
+        dateNaissance: document.getElementById('date-naissance').value,
+        lieuNaissance: document.getElementById('lieu-naissance').value,
+        password: document.getElementById('password').value,
+        sexe: document.getElementById('sexe').value,
+        age: document.getElementById('age').value,
+        niveauAnglais: document.getElementById('niveau-anglais').value,
+        telephone: document.getElementById('telephone').value,
+        dateInscription: new Date().toISOString()
+    };
+
+    // Validation
+    if (!validateInscription(formData)) {
+        return;
+    }
+
+    // Vérification si l'utilisateur existe déjà
+    if (users.find(user => user.email === formData.email)) {
+        showNotification('Un compte avec cet email existe déjà', 'error');
+        return;
+    }
+
+    // Ajout de l'utilisateur
+    users.push(formData);
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    showNotification('Inscription réussie! Veuillez vous connecter.', 'success');
+    showPage('login');
+}
+
+function validateInscription(formData) {
+    if (formData.password !== document.getElementById('confirm-password').value) {
+        showNotification('Les mots de passe ne correspondent pas', 'error');
+        return false;
+    }
+
+    if (formData.password.length < 6) {
+        showNotification('Le mot de passe doit contenir au moins 6 caractères', 'error');
+        return false;
+    }
+
+    if (formData.age < 13) {
+        showNotification('Vous devez avoir au moins 13 ans pour vous inscrire', 'error');
+        return false;
+    }
+
+    return true;
+}
+
+// Gestion connexion
+function handleLogin(e) {
+    e.preventDefault();
+    
+    const identifiant = document.getElementById('login-identifiant').value;
+    const password = document.getElementById('login-password').value;
+
+    const user = users.find(u => 
+        (u.email === identifiant || u.telephone === identifiant) && 
+        u.password === password
+    );
+
+    if (user) {
+        currentUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        
+        // Ajouter notification de connexion
+        addNotification(`Connexion réussie - ${new Date().toLocaleString()}`, false);
+        
+        // Vérifier si l'utilisateur a payé
+        const payment = payments.find(p => 
+            p.email === user.email && p.statut === 'confirmé' && isPaymentValid(p.date)
+        );
+        
+        if (payment) {
+            showPage('home');
+            showSection('formation');
+            updateActiveTab(document.querySelector('[data-section="formation"]'));
+            updateNotificationBadge();
+        } else {
+            showPage('payment');
+        }
+    } else {
+        showNotification('Identifiants incorrects', 'error');
+    }
+}
+
+function isPaymentValid(paymentDate) {
+    const paymentTime = new Date(paymentDate).getTime();
+    const currentTime = new Date().getTime();
+    const oneMonth = 30 * 24 * 60 * 60 * 1000; // 30 jours en millisecondes
+    
+    return (currentTime - paymentTime) < oneMonth;
+}
+
+// Gestion paiement
+function updateMontant() {
+    const selectedOption = document.querySelector('input[name="formation"]:checked');
+    document.getElementById('montant').value = selectedOption.value;
+}
+
+function handlePayment(e) {
+    e.preventDefault();
+    
+    const paymentData = {
+        id: Date.now(),
+        montant: document.getElementById('montant').value,
+        numeroCompte: document.getElementById('numero-compte').value,
+        nomCompte: document.getElementById('nom-compte').value,
+        numeroUtilisateur: document.getElementById('numero-utilisateur').value,
+        nomUtilisateur: document.getElementById('nom-utilisateur').value,
+        email: currentUser.email,
+        date: new Date().toISOString(),
+        statut: 'en attente',
+        type: document.querySelector('input[name="formation"]:checked').value === '20000' ? 'formation+pdf' : 'formation'
+    };
+
+    payments.push(paymentData);
+    localStorage.setItem('payments', JSON.stringify(payments));
+    
+    showNotification('Paiement soumis! En attente de confirmation par l\'administrateur.', 'success');
+    
+    // Redirection vers page de connexion
+    setTimeout(() => {
+        showPage('login');
+    }, 2000);
+}
+
+// Vérification code accès PDF
+function verifierCodeAcces() {
+    const codeInput = document.getElementById('code-acces');
+    const code = codeInput.value;
+    
+    if (code === '1450Tr') {
+        document.getElementById('pdf-list').style.display = 'block';
+        showNotification('Code correct! Accès aux PDF autorisé.', 'success');
+        codeInput.style.borderColor = '#27ae60';
+    } else {
+        showNotification('Code incorrect', 'error');
+        codeInput.style.borderColor = '#e74c3c';
+        // Effet de secousse
+        codeInput.style.animation = 'shake 0.5s';
+        setTimeout(() => codeInput.style.animation = '', 500);
+    }
+}
+
+function resetPDFAccess() {
+    document.getElementById('pdf-list').style.display = 'none';
+    document.getElementById('code-acces').value = '';
+    document.getElementById('code-acces').style.borderColor = '#e1e8ed';
+}
+
+// Gestion des vidéos
+function loadVideos() {
+    const videoList = document.querySelector('.video-list');
+    videoList.innerHTML = '';
+
+    videos.forEach(video => {
+        const videoItem = document.createElement('div');
+        videoItem.className = 'video-item';
+        videoItem.innerHTML = `
+            <h3>${video.title}</h3>
+            <p style="color: var(--light-text); margin-bottom: 15px;">${video.description}</p>
+            <div class="video-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 15px;">
+                <i class="fas fa-play-circle" style="font-size: 3rem;"></i>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-primary" onclick="playVideo(${video.id})">
+                    <i class="fas fa-play"></i> Regarder
+                </button>
+                <button class="btn-download" onclick="downloadVideo(${video.id})">
+                    <i class="fas fa-download"></i> Télécharger
+                </button>
+            </div>
+        `;
+        videoList.appendChild(videoItem);
+    });
+}
+
+function playVideo(videoId) {
+    const video = videos.find(v => v.id === videoId);
+    if (video) {
+        showNotification(`Lecture de "${video.title}"`, 'info');
+    }
+}
+
+function downloadVideo(videoId) {
+    const video = videos.find(v => v.id === videoId);
+    if (video) {
+        showNotification(`Téléchargement de "${video.title}" démarré`, 'success');
+        // Simulation de téléchargement
+        setTimeout(() => {
+            showNotification(`"${video.title}" téléchargé avec succès`, 'success');
+        }, 2000);
+    }
+}
+
+// Chat
+function loadChatMessages() {
+    const chatMessages = document.getElementById('chat-messages');
+    chatMessages.innerHTML = '';
+    
+    if (messages.length === 0) {
+        chatMessages.innerHTML = `
+            <div style="text-align: center; color: var(--light-text); padding: 40px;">
+                <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <p>Aucun message. Soyez le premier à envoyer un message!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    messages.forEach(msg => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${msg.sender === currentUser.email ? 'own-message' : 'other-message'}`;
+        messageDiv.innerHTML = `
+            <strong>${msg.sender === currentUser.email ? 'Vous' : msg.senderName}</strong>
+            <div style="margin: 8px 0;">${msg.text}</div>
+            <small>${new Date(msg.timestamp).toLocaleString()}</small>
+        `;
+        chatMessages.appendChild(messageDiv);
+    });
+    
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function sendMessage() {
+    const input = document.getElementById('message-input');
+    const text = input.value.trim();
+    
+    if (text) {
+        const message = {
+            id: Date.now(),
+            sender: currentUser.email,
+            senderName: `${currentUser.prenom} ${currentUser.nom}`,
+            text: text,
+            timestamp: new Date().toISOString()
+        };
+        
+        messages.push(message);
+        localStorage.setItem('messages', JSON.stringify(messages));
+        
+        input.value = '';
+        loadChatMessages();
+        
+        // Ajouter notification
+        addNotification(`Nouveau message de ${currentUser.prenom} ${currentUser.nom}`);
+        
+        // Simulation de réponse automatique après 2 secondes
+        setTimeout(() => {
+            const autoReply = {
+                id: Date.now() + 1,
+                sender: 'admin@formation.com',
+                senderName: 'Administrateur',
+                text: 'Merci pour votre message. Nous vous répondrons dans les plus brefs délais.',
+                timestamp: new Date().toISOString()
+            };
+            messages.push(autoReply);
+            localStorage.setItem('messages', JSON.stringify(messages));
+            if (sections.chat.classList.contains('active')) {
+                loadChatMessages();
+            }
+            addNotification('Nouveau message de l\'administrateur');
+        }, 2000);
+    }
+}
+
+// Notifications
+function loadNotifications() {
+    const notificationsList = document.getElementById('notifications-list');
+    notificationsList.innerHTML = '';
+    
+    const userNotifications = notifications.filter(n => 
+        n.forAll || n.user === currentUser.email
+    ).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    
+    if (userNotifications.length === 0) {
+        notificationsList.innerHTML = `
+            <div style="text-align: center; color: var(--light-text); padding: 40px;">
+                <i class="fas fa-bell" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <p>Aucune notification</p>
+            </div>
+        `;
+        return;
+    }
+    
+    userNotifications.forEach(notification => {
+        const notifDiv = document.createElement('div');
+        notifDiv.className = 'notification';
+        notifDiv.innerHTML = `
+            <p>${notification.message}</p>
+            <small>${new Date(notification.timestamp).toLocaleString()}</small>
+        `;
+        notificationsList.appendChild(notifDiv);
+    });
+}
+
+function addNotification(message, forAll = false) {
+    const notification = {
+        id: Date.now(),
+        message: message,
+        timestamp: new Date().toISOString(),
+        forAll: forAll,
+        user: currentUser.email
+    };
+    
+    notifications.push(notification);
+    localStorage.setItem('notifications', JSON.stringify(notifications));
+    
+    // Mettre à jour le badge de notification
+    updateNotificationBadge();
+}
+
+function updateNotificationBadge() {
+    const notificationTab = document.querySelector('[data-section="notifications"]');
+    const userNotifications = notifications.filter(n => 
+        n.forAll || n.user === currentUser.email
+    );
+    
+    const unreadCount = userNotifications.length;
+    
+    let badge = notificationTab.querySelector('.notification-badge');
+    if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'notification-badge';
+        notificationTab.appendChild(badge);
+    }
+    
+    if (unreadCount > 0) {
+        badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+        badge.style.display = 'flex';
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+// Mot de passe oublié
+function showPasswordModal() {
+    document.getElementById('password-modal').style.display = 'block';
+}
+
+function hidePasswordModal() {
+    document.getElementById('password-modal').style.display = 'none';
+}
+
+function handlePasswordRecovery(e) {
+    e.preventDefault();
+    const email = document.getElementById('recovery-email').value;
+    
+    if (users.find(u => u.email === email)) {
+        showNotification('Un lien de récupération a été envoyé à votre email', 'success');
+        hidePasswordModal();
+    } else {
+        showNotification('Email non trouvé', 'error');
+    }
+}
+
+// Déconnexion
+function handleLogout() {
+    currentUser = null;
+    localStorage.removeItem('currentUser');
+    showPage('login');
+    showNotification('Déconnexion réussie', 'info');
+}
+
+// Vérification session utilisateur
+function checkUserSession() {
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        const payment = payments.find(p => 
+            p.email === currentUser.email && p.statut === 'confirmé' && isPaymentValid(p.date)
+        );
+        
+        if (payment) {
+            showPage('home');
+            showSection('formation');
+            updateActiveTab(document.querySelector('[data-section="formation"]'));
+            updateNotificationBadge();
+            document.getElementById('user-name').textContent = `${currentUser.prenom} ${currentUser.nom}`;
+        } else {
+            showPage('payment');
+        }
+    }
+}
+
+// Fonction de notification améliorée
+function showNotification(message, type = 'info') {
+    // Créer l'élément de notification
+    const notification = document.createElement('div');
+    notification.className = `notification-toast notification-${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        </div>
+        <button class="notification-close">&times;</button>
+    `;
+    
+    // Styles pour la notification toast
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#3498db'};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 3000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 400px;
+        animation: slideInRight 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Fermer la notification
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.onclick = () => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    };
+    
+    // Fermer automatiquement après 5 secondes
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.style.animation = 'slideOutRight 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }
+    }, 5000);
+}
+
+// Initialiser le montant de paiement
+updateMontant();
+
+// Ajouter les styles CSS manquants pour le bouton de déconnexion
+const style = document.createElement('style');
+style.textContent = `
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .btn-logout {
+        background: transparent;
+        border: 1px solid var(--accent-color);
+        color: var(--accent-color);
+        padding: 8px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 0.9rem;
+    }
+    
+    .btn-logout:hover {
+        background: var(--accent-color);
+        color: white;
+    }
+    
+    .section-description {
+        text-align: center;
+        color: var(--light-text);
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+`;
+document.head.appendChild(style);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          </script>      
+</body>
+</html>
